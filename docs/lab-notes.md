@@ -129,3 +129,7 @@ Development log for the BCA152 Smart Home and FreeRTOS Multisensor project. It r
 - The Smart Plug has no separate state machine or event group implementation. These are implemented in the multisensor project.
 - Multisensor OTA was not tested. The completed OTA test was for the Smart Plug.
 - The available Alexa interface did not support humidity voice requests.
+
+- I re-provisioned the <plug / multisensor>, so its node ID changed from <old ID> to <new ID>.
+  The schedule, scene and automation pointed at the old node, so I deleted and recreated them,
+  and ran device discovery again in Alexa. Re-tested all of them on the new nodes: <results>.
