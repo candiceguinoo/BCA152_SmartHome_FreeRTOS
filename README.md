@@ -69,12 +69,12 @@ Both devices connect to ESP RainMaker through Wi-Fi and MQTT. The cloud also han
 
 ```mermaid
 flowchart TD
-    A["📱 RainMaker App"] 
-    B["🗣️ Alexa"]
-    C["☁️ ESP RainMaker Cloud"]
+    A["RainMaker App"] 
+    B["Alexa"]
+    C["ESP RainMaker Cloud"]
 
-    D["🔌 Smart Switch<br/>ESP32 DevKit V1<br/>Relay, LED, BOOT Button"]
-    E["🌡️ Multisensor<br/>ESP32-S3 N16R8<br/>DHT11, LDR"]
+    D["Smart Switch<br/>ESP32 DevKit V1<br/>Relay, LED, BOOT Button"]
+    E["Multisensor<br/>ESP32-S3 N16R8<br/>DHT11, LDR"]
 
     D <-->|"Wi-Fi / MQTT"| C
     E <-->|"Wi-Fi / MQTT"| C
@@ -85,4 +85,4 @@ flowchart TD
     C -.->|"OTA Updates"| E
 ```
 
-The devices do not communicate directly with each other. RainMaker connects them through the cloud. For example, an automation can use the Multisensor's light reading to turn the Smart Switch off.
+> Note: The devices do not communicate directly with each other. ESP RainMaker connects them through the cloud, allowing automations to use sensor readings to control the Smart Switch.
