@@ -48,3 +48,16 @@ I documented the development process through Git commits, including the changes 
 **✅ Both Devices**
 - 21 unit tests and cppcheck analysis
 - Alexa integration for both devices
+
+---
+## 🎯 Learning Objectives
+
+Through this project, I aimed to:
+
+- Organize code into FreeRTOS tasks and use queues, mutexes and event groups for communication
+- Read temperature, humidity and light sensors using the ESP32
+- Implement and test a state machine without requiring hardware
+- Connect devices to ESP RainMaker and control them through a phone and Alexa
+- Perform OTA firmware updates
+- Practice Git through commits, branches and merges
+- Check code quality using unit tests and cppcheck
