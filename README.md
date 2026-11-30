@@ -425,3 +425,16 @@ I tested both devices to verify their functions, controls and communication with
 | **LDR inverted mapping** | The LDR module gives lower readings when the light is brighter |
 
 > Note: These decisions were made to adapt the project to my hardware and PlatformIO setup.
+
+---
+## ⚠️ Limitations
+
+- **Alexa support:** Alexa does not support voice commands for the Multisensor's humidity and light readings. Both are visible in RainMaker.
+- **DHT11 accuracy:** Readings have about ±2 °C accuracy, and the sensor needs at least 1 second between reads.
+- **No display:** The ESP32-S3 has no screen, so readings are viewed through the Serial Monitor and app.
+- **Smart Switch:** It does not use a state machine or event group; these are only used in the Multisensor.
+- **Re-provisioning:** Provisioning again creates a new node ID, so schedules, scenes and automations must be set up again.
+- **No real load:** No mains appliance was connected to the relay during testing.
+- **Testing and time sync:** Unit tests cover only hardware-independent logic. The Serial Monitor may also show a time-sync warning before the clock syncs, but readings are still reported.
+
+> Note: These limitations are based on the hardware, software and testing setup used in the project.
