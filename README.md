@@ -114,3 +114,12 @@ flowchart TD
 | LDR module (VCC, GND, AO, DO) | Light detection |
 | LED and 330-ohm resistor | Relay status indicator |
 | Phone with ESP RainMaker (3.19.0) and Alexa app | Device control and monitoring |
+
+### What I Changed from the Book
+
+| Book | My Hardware | Reason |
+|---|---|---|
+| ESP32-C3 DevKitM-1 | ESP32 DevKit V1 | I used direct button and LED control since the board setup was different |
+| ESP32-S3 Box Lite | ESP32-S3 N16R8 | My board has no display, so I used the serial monitor and app |
+| BME280 | DHT11 | I used the available sensor for temperature and humidity |
+| TSL2561 | LDR module | I used an analog light sensor and mapped its readings from 0 to 100 |
