@@ -99,3 +99,18 @@ flowchart TD
 | State Machine | Relay ON/OFF handling | INIT, NORMAL, WARNING, FAULT |
 
 > Note: Each device uses FreeRTOS tasks and communication features to handle its functions. The Multisensor also uses an event group to manage sensor events.
+
+---
+## 🔧 Hardware / Simulated Components
+
+> Note: I used actual hardware for both devices instead of a simulator.
+
+| Component | Purpose |
+|---|---|
+| ESP32 DevKit V1 (ESP32-WROOM-32) | Smart Switch |
+| ESP32-S3 N16R8 | Multisensor |
+| 2-channel relay module (channel 1, active-low) | Relay control |
+| DHT11 (3-pin module) | Temperature and humidity readings |
+| LDR module (VCC, GND, AO, DO) | Light detection |
+| LED and 330-ohm resistor | Relay status indicator |
+| Phone with ESP RainMaker (3.19.0) and Alexa app | Device control and monitoring |
