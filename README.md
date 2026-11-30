@@ -44,3 +44,7 @@ I documented the development process through Git commits, including the changes 
 - Humidity monitoring using a state machine (INIT, NORMAL, WARNING, FAULT)
 - Detects DHT11 reading failures
 - OTA firmware updates through RainMaker
+
+**✅ Both Devices**
+- 21 unit tests and cppcheck analysis
+- Alexa integration for both devices
