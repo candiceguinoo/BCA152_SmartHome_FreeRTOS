@@ -450,15 +450,15 @@ I tested both devices to verify their functions, controls and communication with
 - Test with a real appliance using a proper enclosure and safe relay setup
 - Automate unit tests and cppcheck through GitHub Actions
 
+---
 ## 📚 References and Acknowledgments
 
-- *Developing IoT Projects with ESP32, 2nd Edition*, Chapter 9, Packt Publishing.
-- ESP RainMaker documentation for device integration, automation and OTA updates.
-- ESP-IDF documentation for FreeRTOS, GPIO, ADC and other ESP32 functions.
-- PlatformIO documentation for building, unit testing and static code analysis.
-- [Unity Test Framework](https://github.com/ThrowTheSwitch/Unity)
-- [Cppcheck](https://cppcheck.sourceforge.io/)
+- *Developing IoT Projects with ESP32, 2nd Edition*, Chapter 9, Packt Publishing: [GitHub](https://github.com/PacktPublishing/Developing-IoT-Projects-with-ESP32-2nd-edition)
+- [ESP RainMaker](https://rainmaker.espressif.com/)
+- [ESP-IDF](https://docs.espressif.com/projects/esp-idf)
+- [PlatformIO](https://docs.platformio.org)
+- [Unity](https://github.com/ThrowTheSwitch/Unity)
+- [Cppcheck](https://cppcheck.sourceforge.io)
 
 **Acknowledgments:** AI assistance (Claude) was used for explanations, code suggestions and help with build errors. Both devices were wired, flashed, tested and verified by the author.
 
-⭐ *Built for BCA152 · Powered by ESP32 and FreeRTOS* ⭐
