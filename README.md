@@ -219,10 +219,10 @@ The Multisensor uses a state machine to monitor sensor status and humidity condi
 
 ```mermaid
 flowchart TD
-    A["INIT"] --> B["NORMAL"]
+    A["INIT"] -->|"Both sensors reported"| B["NORMAL"]
     B -->|"Humidity >= 85%"| C["WARNING"]
-    C -->|"Humidity <= 80%"| B
-    B -->|"DHT11 failure"| D["FAULT"]
-    C -->|"DHT11 failure"| D
-    D -->|"Sensor recovery"| B
+    C -->|"Humidity < 80%"| B
+    B -->|"Sensor fault (any state)"| D["FAULT"]
+    C -->|"Sensor fault (any state)"| D
+    D -->|"DHT11 reads again"| B
 ```
