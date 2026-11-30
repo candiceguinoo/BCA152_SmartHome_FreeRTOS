@@ -276,3 +276,11 @@ BCA152_SmartHome_FreeRTOS/
 git clone https://github.com/candiceguinoo/BCA152_SmartHome_FreeRTOS.git
 cd BCA152_SmartHome_FreeRTOS
 ```
+
+### 🔌 Build the Smart Switch
+
+```bash
+cd smart_switch
+pio run
+```
+
