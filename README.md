@@ -232,3 +232,29 @@ flowchart TD
 | **NORMAL** | Sensors are operating normally and humidity is below the warning threshold |
 | **WARNING** | Humidity has reached or exceeded 85% |
 | **FAULT** | DHT11 reading failures are detected |
+
+---
+## 📂 Repository Structure (not final)
+
+The project is organized into separate folders for each device, its configuration, source code and documentation.
+
+```text
+BCA152_SmartHome_FreeRTOS/
+├── smart_switch/
+│   ├── src/
+│   ├── include/
+│   ├── test/
+│   └── platformio.ini
+├── multisensor/
+│   ├── src/
+│   ├── include/
+│   ├── test/
+│   └── platformio.ini
+├── docs/
+│   ├── images/
+│   └── lab-notes.md
+├── .gitignore
+└── README.md
+```
+
+> Note: Each device has its own source code, configuration and tests, while `docs/` contains project images and development notes.
