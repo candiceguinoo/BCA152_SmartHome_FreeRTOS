@@ -145,5 +145,15 @@ flowchart TD
 | LDR module AO (ADC1 channel 3) | GPIO4 |
 | DHT11 and LDR VCC and GND | 3V3 and GND |
 
-| Smart Switch Wiring | Multisensor Wiring |
 (insert the images for wiring)
+
+---
+## 📋 Task Design
+
+### 🔌 Smart Switch
+
+| Task | Responsibility | Stack Size | Priority |
+|---|---|---:|---:|
+| `button_task` | Reads and debounces the BOOT button, then sends a toggle event to the queue | 3072 | 5 |
+| `relay_task` | Handles queue events, controls the relay and LED, and updates RainMaker | 3072 | 5 |
+
