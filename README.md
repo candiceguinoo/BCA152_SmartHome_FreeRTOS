@@ -37,3 +37,10 @@ I documented the development process through Git commits, including the changes 
 - Button debounce to prevent multiple toggles from a single press
 - LED indicator for relay status
 - OTA firmware updates through RainMaker
+
+**🌡️ Multisensor**
+- Temperature and humidity readings from DHT11, and light readings from LDR
+- Sends sensor data to the app every 5 seconds
+- Humidity monitoring using a state machine (INIT, NORMAL, WARNING, FAULT)
+- Detects DHT11 reading failures
+- OTA firmware updates through RainMaker
