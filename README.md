@@ -202,3 +202,12 @@ flowchart TD
     B --> H
     H --> G
     G --> I["state_task"]
+```
+
+| Tool | Purpose |
+|---|---|
+| **Queue** (length 10) | Sends sensor readings to `report_task` |
+| **Event group** | Stores sensor status, fault and humidity-limit bits. `state_task` waits for these events |
+| **Mutex** (`log_mutex`) | Prevents multiple tasks from printing at the same time |
+
+> Note: Queues pass data between tasks, event groups signal conditions, and mutexes protect shared resources like serial output.
