@@ -67,22 +67,22 @@ Through this project, I aimed to:
 
 Both devices connect to ESP RainMaker through Wi-Fi and MQTT. The cloud also handles OTA firmware updates.
 
-```text
-                  +----------------------+
-                  |  ESP RainMaker cloud |<---- OTA firmware
-                  +----------+-----------+
-                             | MQTT over Wi-Fi
-           +-----------------+-----------------+
-           |                                   |
-  +--------+---------+               +---------+----------+
-  |   Smart Switch   |               |    Multisensor     |
-  |  ESP32 DevKit V1 |               |   ESP32-S3 N16R8   |
-  |  relay, LED,     |               |  DHT11, LDR        |
-  |  BOOT button     |               |                    |
-  +------------------+               +--------------------+
+```mermaid
+flowchart TD
+    A["📱 RainMaker App"] 
+    B["🗣️ Alexa"]
+    C["☁️ ESP RainMaker Cloud"]
 
-  Phone: RainMaker app for control, monitoring and automations
-  Alexa: Voice control for the plug and temperature readings
+    D["🔌 Smart Switch<br/>ESP32 DevKit V1<br/>Relay, LED, BOOT Button"]
+    E["🌡️ Multisensor<br/>ESP32-S3 N16R8<br/>DHT11, LDR"]
+
+    D <-->|"Wi-Fi / MQTT"| C
+    E <-->|"Wi-Fi / MQTT"| C
+    A <-->|"Control / Monitoring"| C
+    B <-->|"Voice Control"| C
+
+    C -.->|"OTA Updates"| D
+    C -.->|"OTA Updates"| E
 ```
 
-The devices do not communicate directly with each other. Instead, RainMaker connects them through the cloud. For example, an automation can use the Multisensor's light reading to turn the Smart Switch off.
+The devices do not communicate directly with each other. RainMaker connects them through the cloud. For example, an automation can use the Multisensor's light reading to turn the Smart Switch off.
