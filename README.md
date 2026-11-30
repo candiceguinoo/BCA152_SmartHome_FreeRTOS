@@ -211,3 +211,18 @@ flowchart TD
 | **Mutex** (`log_mutex`) | Prevents multiple tasks from printing at the same time |
 
 > Note: Queues pass data between tasks, event groups signal conditions, and mutexes protect shared resources like serial output.
+
+---
+## 🔄 State Machine
+
+The Multisensor uses a state machine to monitor sensor status and humidity conditions. It switches between INIT, NORMAL, WARNING and FAULT states based on the received event bits.
+
+```mermaid
+flowchart TD
+    A["INIT"] --> B["NORMAL"]
+    B -->|"Humidity >= 85%"| C["WARNING"]
+    C -->|"Humidity <= 80%"| B
+    B -->|"DHT11 failure"| D["FAULT"]
+    C -->|"DHT11 failure"| D
+    D -->|"Sensor recovery"| B
+```
