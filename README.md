@@ -136,3 +136,14 @@ flowchart TD
 | BOOT button | GPIO0 |
 | Relay VCC | VIN (5 V) |
 | Relay GND | GND |
+
+### 🌡️ Multisensor (ESP32-S3 N16R8)
+
+| Component | Pin |
+|---|---|
+| DHT11 data | GPIO5 |
+| LDR module AO (ADC1 channel 3) | GPIO4 |
+| DHT11 and LDR VCC and GND | 3V3 and GND |
+
+| Smart Switch Wiring | Multisensor Wiring |
+(insert the images for wiring)
