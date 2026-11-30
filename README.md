@@ -309,3 +309,15 @@ To update the firmware through OTA:
 4. Start an OTA job for the target node.
 
 > Note: The board checks the firmware version before accepting the update, so the new version must be higher than the current version.
+
+---
+## 📸 Photos and Video of the Working Circuit
+
+### 🔌 Smart Switch
+
+
+### 🌡️ Multisensor
+
+
+### 🎥 Demonstration
+
