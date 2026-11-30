@@ -284,3 +284,11 @@ cd smart_switch
 pio run
 ```
 
+### 🌡️ Build the Multisensor
+
+```bash
+cd ../multisensor
+pio run
+```
+
+> Note: Run the build command inside the corresponding device folder to compile its firmware.
