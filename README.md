@@ -321,3 +321,20 @@ To update the firmware through OTA:
 
 ### 🎥 Demonstration
 
+---
+## Unit Testing
+
+```powershell
+pio test -d multisensor -e native
+pio test -d smart_switch -e native
+```
+
+| Project | Module | Tests | What they check |
+|---|---|---|---|
+| multisensor | `state_machine.c` | 9 | Every state change and the ignored events |
+| multisensor | `light_map.c` | 6 | 0, 4095, middle value, inverted, out of range |
+| smart_switch | `debounce.c` | 6 | Stable press, one report per press, glitches, bouncing, release, second press |
+
+✅ All 21 tests pass.
+
+![Unit test results](docs/images/unit-tests-pass.png)
