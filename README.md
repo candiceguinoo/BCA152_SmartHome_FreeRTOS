@@ -335,6 +335,9 @@ pio test -d smart_switch -e native
 | multisensor | `light_map.c` | 6 | 0, 4095, middle value, inverted, out of range |
 | smart_switch | `debounce.c` | 6 | Stable press, one report per press, glitches, bouncing, release, second press |
 
+----
+<img width="997" height="137" alt="image" src="https://github.com/user-attachments/assets/c7dcd085-a864-42c7-8c10-6fa2bfe8ec91" />
+<img width="986" height="115" alt="image" src="https://github.com/user-attachments/assets/906c7b1f-ac7b-4e2d-a45b-daa0e1bd60cc" />
+
 ✅ All 21 tests pass.
 
-![Unit test results](docs/images/unit-tests-pass.png)
