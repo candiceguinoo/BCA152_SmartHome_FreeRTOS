@@ -345,23 +345,31 @@ pio test -d smart_switch -e native
 ✅ All 21 tests pass.
 
 ---
-## Static Code Analysis
+## 🔍 Static Code Analysis
 
-I used cppcheck through PlatformIO with the warning, style and performance checks on:
+I used PlatformIO's Cppcheck integration to check both devices for possible code issues.
+
+### 🔌 Smart Switch
 
 ```powershell
 pio check -d smart_switch -e esp32dev
+```
+
+### 🌡️ Multisensor
+
+```powershell
 pio check -d multisensor -e esp32-s3-devkitc-1
 ```
 
-✅ Both projects reported **no defects found**. The `native` environment is skipped, because it is
-only for the tests.
+### Results
 
----
+- Smart Switch: No defects found
 <img width="247" height="66" alt="image" src="https://github.com/user-attachments/assets/1af0d3e9-dfd9-4f07-a888-d54f901d5ff9" />
 
+---
+
+- Multisensor: No defects found
 <img width="286" height="60" alt="image" src="https://github.com/user-attachments/assets/f48a80f2-bf41-49a9-be6b-44fbdf04689e" />
 
-
-![Static analysis](docs/images/static-analysis.png)
+> Note: Both devices passed the Cppcheck analysis through PlatformIO.
 
