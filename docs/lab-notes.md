@@ -133,3 +133,6 @@ Development log for the BCA152 Smart Home and FreeRTOS Multisensor project. It r
 - I re-provisioned the <plug / multisensor>, so its node ID changed from <old ID> to <new ID>.
   The schedule, scene and automation pointed at the old node, so I deleted and recreated them,
   and ran device discovery again in Alexa. Re-tested all of them on the new nodes: <results>.
+
+- Re-tested after the LDR fix and re-provisioning (new node IDs): app control, schedule, scene,
+  automation (light above 50 turns the plug off) and Alexa on and off all passed.
