@@ -386,6 +386,15 @@ I tested both devices to verify their functions, controls and communication with
 | On and off from the RainMaker app | ✅ Passed |
 | BOOT button toggles the relay once per press | ✅ Passed |
 | LED follows the relay | ✅ Passed |
-| OTA update to version 1.0.1 (1,555,360 bytes) | ✅ Passed |
+| OTA update to version 1.0.1 | ✅ Passed |
 | App control still works after OTA | ✅ Passed |
 
+**🌡️ Multisensor**
+
+| Test | Result |
+|---|---|
+| DHT11 temperature and humidity | ✅ Passed |
+| LDR light reading (covered about 25, flashlight about 90) | ✅ Passed |
+| State machine: INIT to NORMAL, NORMAL to WARNING and back, NORMAL to FAULT and back | ✅ Passed |
+| Values shown in the RainMaker app | ✅ Passed |
+| OTA update from 1.0.2 to 1.0.3 (job result 1 of 1) | ✅ Passed |
