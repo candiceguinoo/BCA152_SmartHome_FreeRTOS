@@ -28,3 +28,12 @@ The project consists of two devices:
 Both devices connect to Wi-Fi, talk to ESP RainMaker over MQTT, and can be updated over the air (OTA).
 
 I documented the development process through Git commits, including the changes and fixes I made along the way. More details about these are available in [docs/lab-notes.md](docs/lab-notes.md).
+
+---
+## ✨ Features
+
+**🔌 Smart Switch**
+- Relay control through the BOOT button, app, Alexa, schedules, scenes and automations
+- Button debounce to prevent multiple toggles from a single press
+- LED indicator for relay status
+- OTA firmware updates through RainMaker
