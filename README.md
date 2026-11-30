@@ -298,3 +298,14 @@ pio run
 On first start, the Serial Monitor displays a QR code. In the RainMaker app, tap **+**, scan the code and enter your Wi-Fi credentials. The device uses Bluetooth for provisioning.
 
 > Note: The QR code contains a one-time password. Avoid sharing screenshots of it.
+
+### 🔄 OTA Updates
+
+To update the firmware through OTA:
+
+1. Increase the version number in `version.txt`.
+2. Rebuild the firmware.
+3. Upload `firmware.bin` to the RainMaker dashboard as a firmware image.
+4. Start an OTA job for the target node.
+
+> Note: The board checks the firmware version before accepting the update, so the new version must be higher than the current version.
