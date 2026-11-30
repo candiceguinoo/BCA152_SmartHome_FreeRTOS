@@ -167,3 +167,20 @@ flowchart TD
 | `state_task` | Handles state machine transitions based on event group bits | 4096 | 5 |
 
 > Note: I placed logic that does not depend on hardware into separate C files (`debounce.c`, `state_machine.c` and `light_map.c`) so I could test them on my laptop.
+
+---
+## 🔄 Inter-Task Communication
+
+### 🔌 Smart Switch
+
+The button and RainMaker commands use the same queue. The `relay_task` handles relay and LED control, so both sources use the same task.
+
+```mermaid
+flowchart LR
+    A["BOOT Button"] --> B["button_task"]
+    C["RainMaker App / Alexa"] --> D["Queue"]
+    B --> D
+    D --> E["relay_task"]
+    E --> F["Relay"]
+    E --> G["LED"]
+    E --> H["RainMaker"]
