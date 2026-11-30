@@ -269,3 +269,10 @@ BCA152_SmartHome_FreeRTOS/
 - ESP-IDF 6.0.1 (managed through PlatformIO)
 - Git
 - ESP32 boards and required sensors
+
+### 📥 Clone the Repository
+
+```bash
+git clone https://github.com/candiceguinoo/BCA152_SmartHome_FreeRTOS.git
+cd BCA152_SmartHome_FreeRTOS
+```
