@@ -373,3 +373,19 @@ pio check -d multisensor -e esp32-s3-devkitc-1
 
 > Note: Both devices passed the Cppcheck analysis through PlatformIO.
 
+---
+## ✅ Functional Verification
+
+I tested both devices to verify their functions, controls and communication with ESP RainMaker.
+
+**🔌 Smart Switch**
+
+| Test | Result |
+|---|---|
+| BLE provisioning and MQTT connection | ✅ Passed |
+| On and off from the RainMaker app | ✅ Passed |
+| BOOT button toggles the relay once per press | ✅ Passed |
+| LED follows the relay | ✅ Passed |
+| OTA update to version 1.0.1 (1,555,360 bytes) | ✅ Passed |
+| App control still works after OTA | ✅ Passed |
+
