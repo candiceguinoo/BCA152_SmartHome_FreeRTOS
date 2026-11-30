@@ -184,3 +184,21 @@ flowchart LR
     E --> F["Relay"]
     E --> G["LED"]
     E --> H["RainMaker"]
+```
+
+### 🌡️ Multisensor
+
+The sensor tasks send readings to `report_task` through a queue. The event group also tracks sensor status and humidity conditions for `state_task`.
+
+```mermaid
+flowchart TD
+    A["dht_task"] --> C["Queue"]
+    B["ldr_task"] --> C
+    C --> D["report_task"]
+    D --> E["RainMaker<br/>Every 5 seconds"]
+    D --> F["Humidity Limit Bits"]
+    F --> G["Event Group"]
+    A --> H["Sensor Status / Fault Bits"]
+    B --> H
+    H --> G
+    G --> I["state_task"]
