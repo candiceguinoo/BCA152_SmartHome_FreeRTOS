@@ -10,6 +10,21 @@
 
 > A two-device smart home: a **Smart Switch** you can control by button, phone or voice, and a
 > **Multisensor** that watches temperature, humidity and light. Both run FreeRTOS, talk to the
-> cloud, and can be updated over the air.
+> cloud, and can be updated over the air (OTA)
 
 ---
+
+## 📌 Project Overview
+
+This project is my Smart Home laboratory for BCA152. I based it on Chapter 9 of *Developing IoT Projects with ESP32, 2nd Edition* (Packt), but I made some changes to match the hardware I had available.
+
+The project consists of two devices:
+
+| Device | Board | Description |
+|---|---|---|
+| 🔌 **Smart Switch** | ESP32 DevKit V1 | Controls a relay through a button, the RainMaker app, Alexa and other smart home features |
+| 🌡️ **Multisensor** | ESP32-S3 N16R8 | Monitors temperature, humidity and light, with a warning for high humidity |
+
+Both devices connect to Wi-Fi, talk to ESP RainMaker over MQTT, and can be updated over the air (OTA).
+
+I documented the development process through Git commits, including the changes and fixes I made along the way. More details about these are available in [docs/lab-notes.md](docs/lab-notes.md).
