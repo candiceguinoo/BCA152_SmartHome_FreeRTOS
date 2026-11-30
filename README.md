@@ -123,3 +123,16 @@ flowchart TD
 | ESP32-S3 Box Lite | ESP32-S3 N16R8 | My board has no display, so I used the serial monitor and app |
 | BME280 | DHT11 | I used the available sensor for temperature and humidity |
 | TSL2561 | LDR module | I used an analog light sensor and mapped its readings from 0 to 100 |
+
+---
+## 🔌 Pin Configuration
+
+### 🔌 Smart Switch (ESP32 DevKit V1)
+
+| Component | Pin |
+|---|---|
+| Relay IN1 (active-low) | GPIO19 |
+| LED (with resistor) | GPIO4 |
+| BOOT button | GPIO0 |
+| Relay VCC | VIN (5 V) |
+| Relay GND | GND |
