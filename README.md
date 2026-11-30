@@ -61,3 +61,28 @@ Through this project, I aimed to:
 - Perform OTA firmware updates
 - Practice Git through commits, branches and merges
 - Check code quality using unit tests and cppcheck
+
+---
+## 🏗️ System Architecture
+
+Both devices connect to ESP RainMaker through Wi-Fi and MQTT. The cloud also handles OTA firmware updates.
+
+```text
+                  +----------------------+
+                  |  ESP RainMaker cloud |<---- OTA firmware
+                  +----------+-----------+
+                             | MQTT over Wi-Fi
+           +-----------------+-----------------+
+           |                                   |
+  +--------+---------+               +---------+----------+
+  |   Smart Switch   |               |    Multisensor     |
+  |  ESP32 DevKit V1 |               |   ESP32-S3 N16R8   |
+  |  relay, LED,     |               |  DHT11, LDR        |
+  |  BOOT button     |               |                    |
+  +------------------+               +--------------------+
+
+  Phone: RainMaker app for control, monitoring and automations
+  Alexa: Voice control for the plug and temperature readings
+```
+
+The devices do not communicate directly with each other. Instead, RainMaker connects them through the cloud. For example, an automation can use the Multisensor's light reading to turn the Smart Switch off.
