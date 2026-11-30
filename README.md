@@ -410,3 +410,18 @@ I tested both devices to verify their functions, controls and communication with
 | "Alexa, turn on / off the plug" | ✅ Passed |
 | Alexa temperature question | ✅ Passed |
 | Alexa humidity question | ⚠️ Not supported by Alexa |
+
+---
+## 💡 Engineering Decisions
+
+| Decision | Why |
+|---|---|
+| **Separate logic into C files** (`debounce.c`, `state_machine.c`, `light_map.c`) | Allows testing without the ESP32 hardware |
+| **Custom DHT11 driver** | The `esp-idf-lib` library was too heavy for PlatformIO |
+| **One relay queue** | Both button and app commands use the same queue, so only one task controls the relay |
+| **Humidity hysteresis (85% / 80%)** | Prevents the warning state from switching back and forth too often |
+| **FAULT after 3 failed reads** | Avoids triggering a fault from a single failed DHT11 reading |
+| **Custom partition table with two OTA slots** | Supports OTA firmware updates |
+| **LDR inverted mapping** | The LDR module gives lower readings when the light is brighter |
+
+> Note: These decisions were made to adapt the project to my hardware and PlatformIO setup.
