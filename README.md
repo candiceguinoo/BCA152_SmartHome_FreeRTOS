@@ -86,3 +86,16 @@ flowchart TD
 ```
 
 > Note: The devices do not communicate directly with each other. ESP RainMaker connects them through the cloud, allowing automations to use sensor readings to control the Smart Switch.
+
+---
+## ⚙️ FreeRTOS Architecture
+
+| FreeRTOS Feature | 🔌 Smart Switch | 🌡️ Multisensor |
+|---|---|---|
+| Tasks | `button_task`, `relay_task` | `dht_task`, `ldr_task`, `report_task`, `state_task` |
+| Queue | Relay control events (toggle, on, off) | Sensor readings |
+| Mutex | Protects serial output | Protects serial output |
+| Event Group | Not used | Sensor status and humidity limit events |
+| State Machine | Relay ON/OFF handling | INIT, NORMAL, WARNING, FAULT |
+
+> Note: Each device uses FreeRTOS tasks and communication features to handle its functions. The Multisensor also uses an event group to manage sensor events.
