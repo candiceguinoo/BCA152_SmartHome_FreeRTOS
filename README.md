@@ -292,3 +292,9 @@ pio run
 ```
 
 > Note: Run the build command inside the corresponding device folder to compile its firmware.
+
+### 📱 Provisioning
+
+On first start, the Serial Monitor displays a QR code. In the RainMaker app, tap **+**, scan the code and enter your Wi-Fi credentials. The device uses Bluetooth for provisioning.
+
+> Note: The QR code contains a one-time password. Avoid sharing screenshots of it.
