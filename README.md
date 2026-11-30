@@ -335,9 +335,33 @@ pio test -d smart_switch -e native
 | multisensor | `light_map.c` | 6 | 0, 4095, middle value, inverted, out of range |
 | smart_switch | `debounce.c` | 6 | Stable press, one report per press, glitches, bouncing, release, second press |
 
+### Test Results
+
 ----
+
 <img width="997" height="137" alt="image" src="https://github.com/user-attachments/assets/c7dcd085-a864-42c7-8c10-6fa2bfe8ec91" />
 <img width="986" height="115" alt="image" src="https://github.com/user-attachments/assets/906c7b1f-ac7b-4e2d-a45b-daa0e1bd60cc" />
 
 ✅ All 21 tests pass.
+
+---
+## Static Code Analysis
+
+I used cppcheck through PlatformIO with the warning, style and performance checks on:
+
+```powershell
+pio check -d smart_switch -e esp32dev
+pio check -d multisensor -e esp32-s3-devkitc-1
+```
+
+✅ Both projects reported **no defects found**. The `native` environment is skipped, because it is
+only for the tests.
+
+---
+<img width="247" height="66" alt="image" src="https://github.com/user-attachments/assets/1af0d3e9-dfd9-4f07-a888-d54f901d5ff9" />
+
+<img width="286" height="60" alt="image" src="https://github.com/user-attachments/assets/f48a80f2-bf41-49a9-be6b-44fbdf04689e" />
+
+
+![Static analysis](docs/images/static-analysis.png)
 
