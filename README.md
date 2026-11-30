@@ -157,3 +157,13 @@ flowchart TD
 | `button_task` | Reads and debounces the BOOT button, then sends a toggle event to the queue | 3072 | 5 |
 | `relay_task` | Handles queue events, controls the relay and LED, and updates RainMaker | 3072 | 5 |
 
+### 🌡️ Multisensor
+
+| Task | Responsibility | Stack Size | Priority |
+|---|---|---:|---:|
+| `dht_task` | Reads the DHT11 every 2 seconds and sends sensor status and readings | 4096 | 5 |
+| `ldr_task` | Reads the LDR every second and sends mapped light values | 4096 | 5 |
+| `report_task` | Collects readings, reports them to RainMaker every 5 seconds, and updates humidity event bits | 4096 | 5 |
+| `state_task` | Handles state machine transitions based on event group bits | 4096 | 5 |
+
+> Note: I placed logic that does not depend on hardware into separate C files (`debounce.c`, `state_machine.c` and `light_map.c`) so I could test them on my laptop.
