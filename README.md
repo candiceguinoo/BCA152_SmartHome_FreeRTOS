@@ -438,3 +438,14 @@ I tested both devices to verify their functions, controls and communication with
 - **Testing and time sync:** Unit tests cover only hardware-independent logic. The Serial Monitor may also show a time-sync warning before the clock syncs, but readings are still reported.
 
 > Note: These limitations are based on the hardware, software and testing setup used in the project.
+
+---
+## 🚀 Future Improvements
+
+- Add an OLED display to the Multisensor
+- Implement a state machine and event group for the Smart Switch
+- Replace the sensors with BME280 and TSL2561 for better readings
+- Display humidity warnings in the RainMaker app
+- Enable secure OTA firmware signing
+- Test with a real appliance using a proper enclosure and safe relay setup
+- Automate unit tests and cppcheck through GitHub Actions
