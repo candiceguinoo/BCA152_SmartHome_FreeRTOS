@@ -398,3 +398,15 @@ I tested both devices to verify their functions, controls and communication with
 | State machine: INIT to NORMAL, NORMAL to WARNING and back, NORMAL to FAULT and back | ✅ Passed |
 | Values shown in the RainMaker app | ✅ Passed |
 | OTA update from 1.0.2 to 1.0.3 (job result 1 of 1) | ✅ Passed |
+
+**☁️ RainMaker and Alexa**
+
+| Test | Result |
+|---|---|
+| Schedule turns the plug on | ✅ Passed |
+| Scene controls the plug | ✅ Passed |
+| Automation: light above 50 turns the plug off | ✅ Passed |
+| Alexa lists Plug and Greenhouse Sensors | ✅ Passed |
+| "Alexa, turn on / off the plug" | ✅ Passed |
+| Alexa temperature question | ✅ Passed |
+| Alexa humidity question | ⚠️ Not supported by Alexa |
