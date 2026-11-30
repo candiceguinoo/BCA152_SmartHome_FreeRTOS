@@ -258,3 +258,14 @@ BCA152_SmartHome_FreeRTOS/
 ```
 
 > Note: Each device has its own source code, configuration and tests, while `docs/` contains project images and development notes.
+
+---
+## 🚀 Getting Started
+
+### 📋 Requirements
+
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [PlatformIO IDE](https://platformio.org/install/ide?install=vscode)
+- ESP-IDF 6.0.1 (managed through PlatformIO)
+- Git
+- ESP32 boards and required sensors
