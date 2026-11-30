@@ -226,3 +226,9 @@ flowchart TD
     C -->|"Sensor fault (any state)"| D
     D -->|"DHT11 reads again"| B
 ```
+| State | Description |
+|---|---|
+| **INIT** | Initial state before normal monitoring begins |
+| **NORMAL** | Sensors are operating normally and humidity is below the warning threshold |
+| **WARNING** | Humidity has reached or exceeded 85% |
+| **FAULT** | DHT11 reading failures are detected |
