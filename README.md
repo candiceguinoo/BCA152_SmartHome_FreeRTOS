@@ -466,7 +466,7 @@ I tested both devices to verify their functions, controls and communication with
 - **Alexa support:** Alexa does not support voice commands for the Multisensor's humidity and light readings. Both are visible in RainMaker.
 - **DHT11 accuracy:** Readings have about ±2 °C accuracy, and the sensor needs at least 1 second between reads.
 - **No display:** The ESP32-S3 has no screen, so readings are viewed through the Serial Monitor and app.
-- **Smart Switch:** It does not use a state machine or event group; these are only used in the Multisensor.
+- **Smart Switch:** It has no state machine or event group. Only the Multisensor uses them.
 - **Re-provisioning:** Provisioning again creates a new node ID, so schedules, scenes and automations must be set up again.
 - **No real load:** No mains appliance was connected to the relay during testing.
 - **Testing and time sync:** Unit tests cover only hardware-independent logic. The Serial Monitor may also show a time-sync warning before the clock syncs, but readings are still reported.
