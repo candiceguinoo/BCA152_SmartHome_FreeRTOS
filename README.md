@@ -267,51 +267,62 @@ BCA152_SmartHome_FreeRTOS/
 
 ### 📋 Requirements
 
-- [Visual Studio Code](https://code.visualstudio.com/)
-- [PlatformIO IDE](https://platformio.org/install/ide?install=vscode)
-- ESP-IDF 6.0.1 (managed through PlatformIO)
+**Software**
+
+- [Visual Studio Code](https://code.visualstudio.com/) with the
+  [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension
+- ESP-IDF 6.0.1 (PlatformIO downloads it for you)
 - Git
-- ESP32 boards and required sensors
+- A C compiler on your computer, for the unit tests (I used GCC from MSYS2 on Windows)
+
+**Accounts and apps**
+
+- An ESP RainMaker account, made inside the ESP RainMaker phone app (I used version 3.19.0)
+- The Amazon Alexa app, if you want voice control
+
+**Network and phone**
+
+- A **2.4 GHz** Wi-Fi network (the ESP32 cannot connect to 5 GHz)
+- Bluetooth turned on, on the phone, for provisioning (Android also needs location turned on)
+
+**Hardware**
+
+- ESP32 DevKit V1 and ESP32-S3 N16R8
+- 2-channel relay module, DHT11 module, LDR module, LED and 330 ohm resistor
+- USB data cables (some cables only charge)
 
 ### 📥 Clone the Repository
 
 ```bash
-git clone https://github.com/candiceguinoo/BCA152_SmartHome_FreeRTOS.git
+git clone --recursive https://github.com/candiceguinoo/BCA152_SmartHome_FreeRTOS.git
 cd BCA152_SmartHome_FreeRTOS
 ```
 
-### 🔌 Build the Smart Switch
-
-```bash
-cd smart_switch
-pio run
-```
-
-### 🌡️ Build the Multisensor
-
-```bash
-cd ../multisensor
-pio run
-```
-
-> Note: Run the build command inside the corresponding device folder to compile its firmware.
+> Note: `--recursive` downloads ESP RainMaker, which is a submodule. If you already cloned without
+> it, run `git submodule update --init --recursive`.
 
 ### 📱 Provisioning
 
-On first start, the Serial Monitor displays a QR code. In the RainMaker app, tap **+**, scan the code and enter your Wi-Fi credentials. The device uses Bluetooth for provisioning.
+On the first start, the serial monitor shows a QR code. In the RainMaker app, tap **+**, scan the
+code and enter your Wi-Fi. The device uses Bluetooth for provisioning.
 
-> Note: The QR code contains a one-time password. Avoid sharing screenshots of it.
+> 🔒 Note: The QR code contains a one-time password. Don't share screenshots of it.
 
 ### 🔄 OTA Updates
 
-To update the firmware through OTA:
+To update the firmware over the air:
 
-1. Increase the version number in `version.txt`.
+1. Increase the version number in `version.txt`. For the Multisensor, also check that
+   `multisensor/CMakeLists.txt` has no `set(PROJECT_VER ...)` line with an older number, because
+   that line overrides `version.txt`.
 2. Rebuild the firmware.
 3. Upload `firmware.bin` to the RainMaker dashboard as a firmware image.
 4. Start an OTA job for the target node.
 
-> Note: The board checks the firmware version before accepting the update, so the new version must be higher than the current version.
+> Note: The board checks the version inside the firmware file before it accepts an update, so the
+> new version must be higher than the current one.
+
+---
 
 ---
 ## 📸 Photos and Video of the Working Circuit
