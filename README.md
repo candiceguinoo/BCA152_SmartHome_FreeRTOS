@@ -323,6 +323,26 @@ To update the firmware over the air:
 > new version must be higher than the current one.
 
 ---
+## 🛠️ Building the Project
+
+Run these commands from the repository root. The first build downloads ESP-IDF and the RainMaker
+components, so it takes several minutes.
+
+```bash
+# Smart Switch (ESP32 DevKit V1)
+pio run -d smart_switch -e esp32dev
+pio run -d smart_switch -e esp32dev -t upload --upload-port <your port>
+
+# Multisensor (ESP32-S3)
+pio run -d multisensor -e esp32-s3-devkitc-1
+pio run -d multisensor -e esp32-s3-devkitc-1 -t upload --upload-port <your port>
+
+# Serial monitor
+pio device monitor -d multisensor --port <your port> -b 115200
+```
+
+> Note: Use `pio device list` to find the COM port of each board, and don't upload one board's
+> firmware to the other board's port.
 
 ---
 ## 📸 Photos and Video of the Working Circuit
