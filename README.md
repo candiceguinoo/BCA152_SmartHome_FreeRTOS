@@ -97,9 +97,9 @@ flowchart TD
 | Queue | Relay control events (toggle, on, off) | Sensor readings |
 | Mutex | Protects serial output | Protects serial output |
 | Event Group | Not used | Sensor status and humidity limit events |
-| State Machine | Relay ON/OFF handling | INIT, NORMAL, WARNING, FAULT |
+| State Machine | Not used (on/off is one flag in relay_task) | INIT, NORMAL, WARNING, FAULT |
 
-> Note: Each device uses FreeRTOS tasks and communication features to handle its functions. The Multisensor also uses an event group to manage sensor events.
+> Note: Each device uses FreeRTOS tasks to handle its functions. The Multisensor also uses an event group to manage sensor events.
 
 ---
 ## 🔧 Hardware / Simulated Components
