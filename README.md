@@ -219,13 +219,15 @@ flowchart TD
 The Multisensor uses a state machine to monitor sensor status and humidity conditions. It switches between INIT, NORMAL, WARNING and FAULT states based on the received event bits.
 
 ```mermaid
-flowchart TD
-    A["INIT"] -->|"Both sensors reported"| B["NORMAL"]
-    B -->|"Humidity >= 85%"| C["WARNING"]
-    C -->|"Humidity < 80%"| B
-    B -->|"Sensor fault (any state)"| D["FAULT"]
-    C -->|"Sensor fault (any state)"| D
-    D -->|"DHT11 reads again"| B
+stateDiagram-v2
+    [*] --> INIT
+    INIT --> NORMAL: Both sensors reported
+    NORMAL --> WARNING: Humidity 85 percent or more
+    WARNING --> NORMAL: Humidity below 80 percent
+    INIT --> FAULT: Sensor fault
+    NORMAL --> FAULT: Sensor fault
+    WARNING --> FAULT: Sensor fault
+    FAULT --> NORMAL: DHT11 reads again
 ```
 | State | Description |
 |---|---|
