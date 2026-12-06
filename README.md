@@ -494,7 +494,7 @@ The Smart Switch was tested successfully using the ESP RainMaker mobile app. The
 </p>
 
 <p align="center">
-  <em>Using Alexa to turn off the Smart Switch.</em>
+  <em>Using Alexa to turn on the Smart Switch.</em>
 </p>
 
 > **Result:** The Smart Switch responds to ESP RainMaker commands and Alexa voice control.
