@@ -434,12 +434,111 @@ pio device monitor -d multisensor --port <your port> -b 115200
 > firmware to the other board's port.
 
 ---
-## 📸 Photos and Video of the Working Circuit
+## 📸 Project Documentation
 
 ### 🔌 Smart Switch
 
+The Smart Switch was tested successfully using the ESP RainMaker mobile app. The relay responds to ON/OFF commands, and Alexa voice control is also working.
+
+#### ESP RainMaker App
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/d1acda68-bdea-4059-8f8f-a1b82502a37a"
+    alt="Smart Switch control through ESP RainMaker app"
+    width="450"
+  />
+</p>
+
+<p align="center">
+  <em>Controlling the Smart Switch through the ESP RainMaker app.</em>
+</p>
+
+#### Terminal Output
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/9b69d67f-95de-4ab1-9312-498194d5dbc8"
+    alt="Smart Switch terminal output showing command response"
+    width="600"
+  />
+</p>
+
+<p align="center">
+  <em>Terminal output after receiving the switch command.</em>
+</p>
+
+#### Alexa Voice Control
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/2543b99d-c981-4b75-bde1-f5cd3c218df0"
+    alt="Alexa voice command to turn off the Smart Switch plug"
+    width="350"
+  />
+</p>
+
+<p align="center">
+  <em>Using Alexa to turn off the Smart Switch.</em>
+</p>
+
+> **Result:** The Smart Switch responds to ESP RainMaker commands and Alexa voice control.
+
+
 
 ### 🌡️ Multisensor
+
+The Multisensor was tested successfully using the ESP RainMaker mobile app. Temperature, humidity, and light readings are reported to the app and terminal. Alexa integration was also tested, but it currently displays only the temperature.
+
+#### ESP RainMaker App
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/10a945b0-7c15-4d9a-8ce2-3ce6a612c866"
+    alt="Greenhouse Sensors device card showing temperature"
+    width="600"
+  />
+  <br/>
+  <img
+    src="https://github.com/user-attachments/assets/007aa31e-8243-4aef-b806-5626d4e70a0a"
+    alt="ESP RainMaker mobile app showing multisensor readings"
+    width="350"
+  />
+</p>
+
+<p align="center">
+  <em>Multisensor readings displayed in the ESP RainMaker app.</em>
+</p>
+
+#### Terminal Output
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/982ebe74-2723-4fae-bbe9-b674f5e5e94f"
+    alt="Multisensor terminal output"
+    width="600"
+  />
+</p>
+
+<p align="center">
+  <em>Sensor readings reported through the terminal.</em>
+</p>
+
+#### Alexa Integration
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/c25a6c38-3333-457c-9ae7-a546b2b9c96d"
+    alt="Alexa displaying the multisensor temperature"
+    width="350"
+  />
+</p>
+
+<p align="center">
+  <em>Alexa currently displays the temperature reading only.</em>
+</p>
+
+> **Result:** The Multisensor successfully reports readings through ESP RainMaker. Alexa integration is working for temperature, while humidity and light are not displayed.
 
 
 ### 🎥 Demonstration
@@ -458,14 +557,24 @@ pio test -d smart_switch -e native
 | multisensor | `light_map.c` | 6 | 0, 4095, middle value, inverted, out of range |
 | smart_switch | `debounce.c` | 6 | Stable press, one report per press, glitches, bouncing, release, second press |
 
-### Test Results
+### 🧪 Test Results
 
-----
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/7494b57b-693f-4daf-bae2-bc9edbb75813"
+    alt="Unit test results - first screenshot"
+    width="420"
+  />
+  <img
+    src="https://github.com/user-attachments/assets/0cc28be2-1b67-46fb-8f2d-a7e5e5517fd7"
+    alt="Unit test results - second screenshot"
+    width="420"
+  />
+</p>
 
-<img width="997" height="137" alt="image" src="https://github.com/user-attachments/assets/c7dcd085-a864-42c7-8c10-6fa2bfe8ec91" />
-<img width="986" height="115" alt="image" src="https://github.com/user-attachments/assets/906c7b1f-ac7b-4e2d-a45b-daa0e1bd60cc" />
-
-✅ All 21 tests pass.
+<p align="center">
+  <strong>✅ All 21 unit tests passed.</strong>
+</p>
 
 ---
 ## 🔍 Static Code Analysis
@@ -484,17 +593,30 @@ pio check -d smart_switch -e esp32dev
 pio check -d multisensor -e esp32-s3-devkitc-1
 ```
 
-### Results
+### 🔍 Cppcheck Results
 
-- Smart Switch: No defects found
-<img width="247" height="66" alt="image" src="https://github.com/user-attachments/assets/1af0d3e9-dfd9-4f07-a888-d54f901d5ff9" />
+<p align="center">
+  <strong>Smart Switch</strong>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <strong>Multisensor</strong>
+</p>
 
----
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/1af0d3e9-dfd9-4f07-a888-d54f901d5ff9"
+    alt="Smart Switch Cppcheck result - no defects found"
+    width="300"
+  />
+  <img
+    src="https://github.com/user-attachments/assets/f48a80f2-bf41-49a9-be6b-44fbdf04689e"
+    alt="Multisensor Cppcheck result - no defects found"
+    width="300"
+  />
+</p>
 
-- Multisensor: No defects found
-<img width="286" height="60" alt="image" src="https://github.com/user-attachments/assets/f48a80f2-bf41-49a9-be6b-44fbdf04689e" />
-
-> Note: Both devices passed the Cppcheck analysis through PlatformIO.
+<p align="center">
+  ✅ Both devices passed Cppcheck analysis through PlatformIO with no defects found.
+</p>
 
 ---
 ## ✅ Functional Verification
