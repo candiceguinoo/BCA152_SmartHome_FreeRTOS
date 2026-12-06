@@ -272,7 +272,7 @@ stateDiagram-v2
 | **FAULT** | DHT11 reading failures are detected |
 
 ---
-## 📂 Repository Structure (not final)
+## 📂 Repository Structure 
 
 The project is organized into separate folders for each device, its configuration, source code and documentation.
 
