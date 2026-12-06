@@ -143,7 +143,17 @@ The project uses two ESP32 boards connected to actual hardware.
 
 ### 🔌 Smart Switch (ESP32 DevKit V1)
 
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/e8e9920a-2c81-4f77-9a81-6bfaa52e2b31"
+    alt="Smart Switch ESP32 DevKit V1"
+    width="700"
+  />
+</p>
 
+<p align="center">
+  <em>ESP32 DevKit V1 Smart Switch device.</em>
+</p>
 
 | Component | Pin |
 |---|---|
@@ -164,7 +174,7 @@ The project uses two ESP32 boards connected to actual hardware.
 </p>
 
 <p align="center">
-  <em>ESP32-S3 N16R8 multisensor device.</em>
+  <em>ESP32-S3 N16R8 Multisensor device.</em>
 </p>
 
 | Component | Pin |
