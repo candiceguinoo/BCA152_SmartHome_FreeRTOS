@@ -1,4 +1,3 @@
-
 #include "AppDriver.hpp"
 #include "AppPlug.hpp"
 #include "esp_log.h"

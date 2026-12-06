@@ -1,3 +1,4 @@
+
 #include "app_multisensor.h"
 
 #include "app_driver.h"
@@ -16,6 +17,7 @@ static esp_rmaker_param_t *temperature_param;
 static esp_rmaker_param_t *humidity_param;
 static esp_rmaker_param_t *light_param;
 
+/* Initialize the RainMaker sensor device */
 static void init_sensor_device(esp_rmaker_device_t *device, void *arg)
 {
     (void)arg;
@@ -59,6 +61,7 @@ static void init_sensor_device(esp_rmaker_device_t *device, void *arg)
     ESP_LOGI(TAG, "Sensor parameters created successfully");
 }
 
+/* Initialize the multisensor and RainMaker node */
 esp_err_t app_multisensor_init(void)
 {
     esp_err_t err = app_driver_init();
@@ -97,6 +100,7 @@ esp_err_t app_multisensor_init(void)
     return ESP_OK;
 }
 
+/* Start the RainMaker node and sensor driver */
 esp_err_t app_multisensor_start(void)
 {
     esp_err_t err = app_node_start(&rainmaker_node);
@@ -109,6 +113,7 @@ esp_err_t app_multisensor_start(void)
     return app_driver_start();
 }
 
+/* Update and report all sensor readings to RainMaker */
 esp_err_t app_multisensor_report(
     float temperature,
     int humidity,
@@ -119,27 +124,54 @@ esp_err_t app_multisensor_report(
         humidity_param == NULL ||
         light_param == NULL)
     {
+        ESP_LOGE(TAG, "Sensor parameters are not initialized");
         return ESP_ERR_INVALID_STATE;
     }
 
     esp_err_t err;
 
+    /* Update Temperature */
     err = esp_rmaker_param_update(
         temperature_param,
         esp_rmaker_float(temperature)
     );
 
-    if (err != ESP_OK) return err;
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to update Temperature");
+        return err;
+    }
 
+    /* Update Humidity */
     err = esp_rmaker_param_update(
         humidity_param,
         esp_rmaker_float((float)humidity)
     );
 
-    if (err != ESP_OK) return err;
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to update Humidity");
+        return err;
+    }
 
-    return esp_rmaker_param_update_and_report(
+    /* Update Light */
+    err = esp_rmaker_param_update(
         light_param,
         esp_rmaker_int(light)
     );
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to update Light");
+        return err;
+    }
+
+    /* Report all updated parameters in one batch */
+    err = esp_rmaker_report_updated_params();
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to report sensor parameters");
+        return err;
+    }
+
+    ESP_LOGI(TAG, "RainMaker sensor readings reported");
+
+    return ESP_OK;
 }
