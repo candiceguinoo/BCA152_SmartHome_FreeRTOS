@@ -243,21 +243,75 @@ The project is organized into separate folders for each device, its configuratio
 
 ```text
 BCA152_SmartHome_FreeRTOS/
-├── smart_switch/
-│   ├── src/
-│   ├── include/
-│   ├── test/
-│   └── platformio.ini
-├── multisensor/
-│   ├── src/
-│   ├── include/
-│   ├── test/
-│   └── platformio.ini
-├── docs/
-│   ├── images/
-│   └── lab-notes.md
 ├── .gitignore
-└── README.md
+├── .gitmodules                      points to the ESP RainMaker submodule
+├── README.md
+│
+├── components/
+│   └── ch9_common/                  shared RainMaker code
+│       ├── CMakeLists.txt
+│       ├── app_driver.c             Wi-Fi and storage setup (used by the Multisensor)
+│       ├── app_node.c               RainMaker node, OTA and services (used by the Multisensor)
+│       └── include/
+│           ├── app_driver.h
+│           ├── app_node.h
+│           ├── AppDriver.hpp        C++ version (used by the Smart Switch)
+│           └── AppNode.hpp          C++ version (used by the Smart Switch)
+│
+├── external/
+│   └── esp-rainmaker/               ESP RainMaker v2.1.0 (git submodule)
+│
+├── smart_switch/                    🔌 ESP32 DevKit V1
+│   ├── CMakeLists.txt
+│   ├── platformio.ini               build settings and the native test environment
+│   ├── partitions.csv               two OTA slots
+│   ├── version.txt                  firmware version
+│   ├── dependencies.lock            exact versions of the downloaded components
+│   ├── include/
+│   │   └── debounce.h
+│   ├── pio_src/                     tiny placeholder so PlatformIO builds the CMake project
+│   │   ├── CMakeLists.txt
+│   │   └── main.c
+│   ├── src/
+│   │   ├── CMakeLists.txt
+│   │   ├── main.cpp                 starts the Smart Switch
+│   │   ├── AppPlug.hpp              the plug: button task, relay task, queue, RainMaker
+│   │   └── debounce.c               button debounce logic
+│   └── test/
+│       └── test_debounce/
+│           └── test_debounce.c      6 unit tests
+│
+├── multisensor/                     🌡️ ESP32-S3 N16R8
+│   ├── CMakeLists.txt
+│   ├── platformio.ini               build settings and the native test environment
+│   ├── partitions.csv               two OTA slots and a factory NVS partition
+│   ├── sdkconfig.defaults           Bluetooth, RainMaker and flash settings
+│   ├── version.txt                  firmware version
+│   ├── dependencies.lock            exact versions of the downloaded components
+│   ├── include/
+│   │   ├── dht11.h
+│   │   ├── light_map.h
+│   │   └── state_machine.h
+│   ├── src/
+│   │   ├── CMakeLists.txt
+│   │   ├── main.c                   tasks, queue, event group, mutex
+│   │   ├── app_multisensor.c        RainMaker device and sensor parameters
+│   │   ├── app_multisensor.h
+│   │   ├── dht11.c                  my own DHT11 driver
+│   │   ├── light_map.c              LDR value to 0-100
+│   │   └── state_machine.c          INIT, NORMAL, WARNING, FAULT
+│   └── test/
+│       ├── test_light_map/
+│       │   └── test_light_map.c     6 unit tests
+│       └── test_state_machine/
+│           └── test_state_machine.c 9 unit tests
+│
+└── docs/
+    ├── lab-notes.md                 every mistake and fix
+    ├── smart-plug-testing.md
+    ├── multisensor-testing.md
+    ├── rainmaker-features-testing.md
+    └── images/                      photos and screenshots
 ```
 
 > Note: Each device has its own source code, configuration and tests, while `docs/` contains project images and development notes.
