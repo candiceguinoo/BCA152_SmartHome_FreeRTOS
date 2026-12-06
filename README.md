@@ -436,6 +436,21 @@ pio device monitor -d multisensor --port <your port> -b 115200
 ---
 ## 📸 Project Documentation
 
+### 📱 ESP RainMaker Device Status
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/60dcb74c-be70-4090-9141-1934023b5b5f"
+    alt="ESP RainMaker dashboard showing Smart Switch and Multisensor device status and firmware versions"
+    width="750"
+  />
+</p>
+
+<p align="center">
+  <em>ESP RainMaker dashboard showing both devices and their firmware versions.</em>
+</p>
+
+---
 ### 🔌 Smart Switch
 
 The Smart Switch was tested successfully using the ESP RainMaker mobile app. The relay responds to ON/OFF commands, and Alexa voice control is also working.
@@ -484,8 +499,21 @@ The Smart Switch was tested successfully using the ESP RainMaker mobile app. The
 
 > **Result:** The Smart Switch responds to ESP RainMaker commands and Alexa voice control.
 
+### OTA (Over-the-Air) Update
 
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/e878f4f4-9dd9-4e1c-a3e0-862a85d9c9f6"
+    alt="Smart Switch OTA update completed"
+    width="700"
+  />
+</p>
 
+<p align="center">
+  <em>Smart Switch OTA update completed successfully (v1.0.1).</em>
+</p>
+
+---
 ### 🌡️ Multisensor
 
 The Multisensor was tested successfully using the ESP RainMaker mobile app. Temperature, humidity, and light readings are reported to the app and terminal. Alexa integration was also tested, but it currently displays only the temperature.
@@ -539,6 +567,20 @@ The Multisensor was tested successfully using the ESP RainMaker mobile app. Temp
 </p>
 
 > **Result:** The Multisensor successfully reports readings through ESP RainMaker. Alexa integration is working for temperature, while humidity and light are not displayed.
+
+### OTA (Over-the-Air) Update
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/4cb03167-875f-458a-9dd4-d727b5e8c19d"
+    alt="Multisensor OTA update completed"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>Multisensor OTA update completed successfully (v1.0.1).</em>
+</p>
 
 
 ---
