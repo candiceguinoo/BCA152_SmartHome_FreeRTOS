@@ -130,9 +130,14 @@ Development log for the BCA152 Smart Home and FreeRTOS Multisensor project. It r
 - Multisensor OTA was not tested. The completed OTA test was for the Smart Plug.
 - The available Alexa interface did not support humidity voice requests.
 
-- I re-provisioned the <plug / multisensor>, so its node ID changed from <old ID> to <new ID>.
-  The schedule, scene and automation pointed at the old node, so I deleted and recreated them,
-  and ran device discovery again in Alexa. Re-tested all of them on the new nodes: <results>.
+- After I reflashed the Smart Switch (it was running an unrelated program) and provisioned it
+  again, RainMaker gave it a new node ID. The schedule, scene and automation still pointed at the
+  old node, so I removed the old offline Plug entry, deleted those three, and created them again on
+  the new node. I also ran device discovery again in the Alexa app.
+  After that I re-tested app control, the schedule, the scene, the light automation, and Alexa
+  on and off. All of them worked on the new node.
 
 - Re-tested after the LDR fix and re-provisioning (new node IDs): app control, schedule, scene,
   automation (light above 50 turns the plug off) and Alexa on and off all passed.
+
+- The Multisensor was provisioned again as well, and I made sure the automation uses its new node.
