@@ -1,5 +1,3 @@
-<div align="center">
-
 # 🏠 BCA152 Smart Home with ESP32, FreeRTOS and ESP RainMaker
 
 ![ESP32](https://img.shields.io/badge/ESP32-DevKit%20V1-blue)
@@ -145,6 +143,8 @@ The project uses two ESP32 boards connected to actual hardware.
 
 ### 🔌 Smart Switch (ESP32 DevKit V1)
 
+
+
 | Component | Pin |
 |---|---|
 | Relay IN1 (active-low) | GPIO19 |
@@ -154,6 +154,18 @@ The project uses two ESP32 boards connected to actual hardware.
 | Relay GND | GND |
 
 ### 🌡️ Multisensor (ESP32-S3 N16R8)
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/bffd52ae-e2f0-4fcd-bd94-33b5c9bbc4bd"
+    alt="Multisensor ESP32-S3 N16R8"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>ESP32-S3 N16R8 multisensor device.</em>
+</p>
 
 | Component | Pin |
 |---|---|
