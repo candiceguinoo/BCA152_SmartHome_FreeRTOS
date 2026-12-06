@@ -102,7 +102,22 @@ flowchart TD
 > Note: Each device uses FreeRTOS tasks to handle its functions. The Multisensor also uses an event group to manage sensor events.
 
 ---
-## 🔧 Hardware / Simulated Components
+## 🔧 Hardware Setup
+
+The project uses two ESP32 boards connected to actual hardware.
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/91e2da73-e99e-42c1-9e90-740f8b90e365"
+    alt="Multisensor ESP32-S3 and Smart Switch ESP32 DevKit V1 hardware setup"
+    width="850"
+  />
+</p>
+
+<p align="center">
+  <em>Multisensor and Smart Switch hardware setup.</em>
+</p>
+
 
 > Note: I used actual hardware for both devices instead of a simulator.
 
