@@ -541,8 +541,6 @@ The Multisensor was tested successfully using the ESP RainMaker mobile app. Temp
 > **Result:** The Multisensor successfully reports readings through ESP RainMaker. Alexa integration is working for temperature, while humidity and light are not displayed.
 
 
-### 🎥 Demonstration
-
 ---
 ## Unit Testing
 
