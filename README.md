@@ -183,8 +183,6 @@ The project uses two ESP32 boards connected to actual hardware.
 | LDR module AO (ADC1 channel 3) | GPIO4 |
 | DHT11 and LDR VCC and GND | 3V3 and GND |
 
-(insert the images for wiring)
-
 ---
 ## 📋 Task Design
 
