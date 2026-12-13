@@ -13,7 +13,7 @@
 </div>
 
 ---
-## 📌 Project Overview
+## Project Overview
 
 This project is my Smart Home laboratory for BCA152. I based it on Chapter 9 of *Developing IoT Projects with ESP32, 2nd Edition* (Packt), but I made some changes to match the hardware I had available.
 
@@ -21,35 +21,35 @@ The project consists of two devices:
 
 | Device | Board | Description |
 |---|---|---|
-| 🔌 **Smart Switch** | ESP32 DevKit V1 | Controls a relay through a button, the RainMaker app, Alexa and other smart home features |
-| 🌡️ **Multisensor** | ESP32-S3 N16R8 | Monitors temperature, humidity and light, with a warning for high humidity |
+| **Smart Switch** | ESP32 DevKit V1 | Controls a relay through a button, the RainMaker app, Alexa and other smart home features |
+| **Multisensor** | ESP32-S3 N16R8 | Monitors temperature, humidity and light, with a warning for high humidity |
 
 Both devices connect to Wi-Fi, talk to ESP RainMaker over MQTT, and can be updated over the air (OTA).
 
 I documented the development process through Git commits, including the changes and fixes I made along the way. More details about these are available in [docs/lab-notes.md](docs/lab-notes.md).
 
 ---
-## ✨ Features
+## Features
 
-**🔌 Smart Switch**
+**Smart Switch**
 - Relay control through the BOOT button, app, Alexa, schedules, scenes and automations
 - Button debounce to prevent multiple toggles from a single press
 - LED indicator for relay status
 - OTA firmware updates through RainMaker
 
-**🌡️ Multisensor**
+**Multisensor**
 - Temperature and humidity readings from DHT11, and light readings from LDR
 - Sends sensor data to the app every 5 seconds
 - Humidity monitoring using a state machine (INIT, NORMAL, WARNING, FAULT)
 - Detects DHT11 reading failures
 - OTA firmware updates through RainMaker
 
-**✅ Both Devices**
+**Both Devices**
 - 21 unit tests and cppcheck analysis
 - Alexa integration for both devices
 
 ---
-## 🎯 Learning Objectives
+##Learning Objectives
 
 Through this project, I aimed to:
 
@@ -62,7 +62,7 @@ Through this project, I aimed to:
 - Check code quality using unit tests and cppcheck
 
 ---
-## 🏗️ System Architecture
+## System Architecture
 
 Both devices connect to ESP RainMaker through Wi-Fi and MQTT. The cloud also handles OTA firmware updates.
 
@@ -87,9 +87,9 @@ flowchart TD
 > Note: The devices do not communicate directly with each other. ESP RainMaker connects them through the cloud, allowing automations to use sensor readings to control the Smart Switch.
 
 ---
-## ⚙️ FreeRTOS Architecture
+## FreeRTOS Architecture
 
-| FreeRTOS Feature | 🔌 Smart Switch | 🌡️ Multisensor |
+| FreeRTOS Feature | Smart Switch | Multisensor |
 |---|---|---|
 | Tasks | `button_task`, `relay_task` | `dht_task`, `ldr_task`, `report_task`, `state_task` |
 | Queue | Relay control events (toggle, on, off) | Sensor readings |
@@ -100,7 +100,7 @@ flowchart TD
 > Note: Each device uses FreeRTOS tasks to handle its functions. The Multisensor also uses an event group to manage sensor events.
 
 ---
-## 🔧 Hardware Setup
+## Hardware Setup
 
 The project uses two ESP32 boards connected to actual hardware.
 
@@ -139,9 +139,9 @@ The project uses two ESP32 boards connected to actual hardware.
 | TSL2561 | LDR module | I used an analog light sensor and mapped its readings from 0 to 100 |
 
 ---
-## 🔌 Pin Configuration
+## Pin Configuration
 
-### 🔌 Smart Switch (ESP32 DevKit V1)
+### Smart Switch (ESP32 DevKit V1)
 
 <p align="center">
   <img
@@ -163,7 +163,7 @@ The project uses two ESP32 boards connected to actual hardware.
 | Relay VCC | VIN (5 V) |
 | Relay GND | GND |
 
-### 🌡️ Multisensor (ESP32-S3 N16R8)
+### Multisensor (ESP32-S3 N16R8)
 
 <p align="center">
   <img
@@ -184,16 +184,16 @@ The project uses two ESP32 boards connected to actual hardware.
 | DHT11 and LDR VCC and GND | 3V3 and GND |
 
 ---
-## 📋 Task Design
+## Task Design
 
-### 🔌 Smart Switch
+### Smart Switch
 
 | Task | Responsibility | Stack Size | Priority |
 |---|---|---:|---:|
 | `button_task` | Reads and debounces the BOOT button, then sends a toggle event to the queue | 3072 | 5 |
 | `relay_task` | Handles queue events, controls the relay and LED, and updates RainMaker | 3072 | 5 |
 
-### 🌡️ Multisensor
+### Multisensor
 
 | Task | Responsibility | Stack Size | Priority |
 |---|---|---:|---:|
@@ -205,9 +205,9 @@ The project uses two ESP32 boards connected to actual hardware.
 > Note: I placed logic that does not depend on hardware into separate C files (`debounce.c`, `state_machine.c` and `light_map.c`) so I could test them on my laptop.
 
 ---
-## 🔄 Inter-Task Communication
+## Inter-Task Communication
 
-### 🔌 Smart Switch
+### Smart Switch
 
 The button and RainMaker commands use the same queue. The `relay_task` handles relay and LED control, so both sources use the same task.
 
@@ -222,7 +222,7 @@ flowchart LR
     E --> H["RainMaker"]
 ```
 
-### 🌡️ Multisensor
+### Multisensor
 
 The sensor tasks send readings to `report_task` through a queue. The event group also tracks sensor status and humidity conditions for `state_task`.
 
@@ -249,7 +249,7 @@ flowchart TD
 > Note: Queues pass data between tasks, event groups signal conditions, and mutexes protect shared resources like serial output.
 
 ---
-## 🔄 State Machine
+## State Machine
 
 The Multisensor uses a state machine to monitor sensor status and humidity conditions. It switches between INIT, NORMAL, WARNING and FAULT states based on the received event bits.
 
@@ -272,7 +272,7 @@ stateDiagram-v2
 | **FAULT** | DHT11 reading failures are detected |
 
 ---
-## 📂 Repository Structure 
+## Repository Structure 
 
 The project is organized into separate folders for each device, its configuration, source code and documentation.
 
@@ -352,9 +352,9 @@ BCA152_SmartHome_FreeRTOS/
 > Note: Each device has its own source code, configuration and tests, while `docs/` contains project images and development notes.
 
 ---
-## 🚀 Getting Started
+## Getting Started
 
-### 📋 Requirements
+### Requirements
 
 **Software**
 
@@ -380,7 +380,7 @@ BCA152_SmartHome_FreeRTOS/
 - 2-channel relay module, DHT11 module, LDR module, LED and 330 ohm resistor
 - USB data cables (some cables only charge)
 
-### 📥 Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone --recursive https://github.com/candiceguinoo/BCA152_SmartHome_FreeRTOS.git
@@ -390,14 +390,14 @@ cd BCA152_SmartHome_FreeRTOS
 > Note: `--recursive` downloads ESP RainMaker, which is a submodule. If you already cloned without
 > it, run `git submodule update --init --recursive`.
 
-### 📱 Provisioning
+### Provisioning
 
 On the first start, the serial monitor shows a QR code. In the RainMaker app, tap **+**, scan the
 code and enter your Wi-Fi. The device uses Bluetooth for provisioning.
 
-> 🔒 Note: The QR code contains a one-time password. Don't share screenshots of it.
+> Note: The QR code contains a one-time password. Don't share screenshots of it.
 
-### 🔄 OTA Updates
+### OTA Updates
 
 To update the firmware over the air:
 
@@ -412,7 +412,7 @@ To update the firmware over the air:
 > new version must be higher than the current one.
 
 ---
-## 🛠️ Building the Project
+## Building the Project
 
 Run these commands from the repository root. The first build downloads ESP-IDF and the RainMaker
 components, so it takes several minutes.
@@ -434,9 +434,9 @@ pio device monitor -d multisensor --port <your port> -b 115200
 > firmware to the other board's port.
 
 ---
-## 📸 Project Documentation
+## Project Documentation
 
-### 📱 ESP RainMaker Device Status
+### ESP RainMaker Device Status
 
 <p align="center">
   <img
@@ -514,7 +514,7 @@ The Smart Switch was tested successfully using the ESP RainMaker mobile app. The
 </p>
 
 ---
-### 🌡️ Multisensor
+### Multisensor
 
 The Multisensor was tested successfully using the ESP RainMaker mobile app. Temperature, humidity, and light readings are reported to the app and terminal. Alexa integration was also tested, but it currently displays only the temperature.
 
@@ -597,7 +597,7 @@ pio test -d smart_switch -e native
 | multisensor | `light_map.c` | 6 | 0, 4095, middle value, inverted, out of range |
 | smart_switch | `debounce.c` | 6 | Stable press, one report per press, glitches, bouncing, release, second press |
 
-### 🧪 Test Results
+### Test Results
 
 <p align="center">
   <img
@@ -613,15 +613,15 @@ pio test -d smart_switch -e native
 </p>
 
 <p align="center">
-  <strong>✅ All 21 unit tests passed.</strong>
+  <strong> All 21 unit tests passed.</strong>
 </p>
 
 ---
-## 🔍 Static Code Analysis
+## Static Code Analysis
 
 I used PlatformIO's Cppcheck integration to check both devices for possible code issues.
 
-### 🔌 Smart Switch
+### Smart Switch
 
 ```powershell
 pio check -d smart_switch -e esp32dev
@@ -633,7 +633,7 @@ pio check -d smart_switch -e esp32dev
 pio check -d multisensor -e esp32-s3-devkitc-1
 ```
 
-### 🔍 Cppcheck Results
+### Cppcheck Results
 
 <p align="center">
   <strong>Smart Switch</strong>
@@ -655,11 +655,11 @@ pio check -d multisensor -e esp32-s3-devkitc-1
 </p>
 
 <p align="center">
-  ✅ Both devices passed Cppcheck analysis through PlatformIO with no defects found.
+  Both devices passed Cppcheck analysis through PlatformIO with no defects found.
 </p>
 
 ---
-## ✅ Functional Verification
+## Functional Verification
 
 I tested both devices to verify their functions, controls and communication with ESP RainMaker.
 
@@ -667,37 +667,37 @@ I tested both devices to verify their functions, controls and communication with
 
 | Test | Result |
 |---|---|
-| BLE provisioning and MQTT connection | ✅ Passed |
-| On and off from the RainMaker app | ✅ Passed |
-| BOOT button toggles the relay once per press | ✅ Passed |
-| LED follows the relay | ✅ Passed |
-| OTA update to version 1.0.1 | ✅ Passed |
-| App control still works after OTA | ✅ Passed |
+| BLE provisioning and MQTT connection | Passed |
+| On and off from the RainMaker app | Passed |
+| BOOT button toggles the relay once per press | Passed |
+| LED follows the relay | Passed |
+| OTA update to version 1.0.1 | Passed |
+| App control still works after OTA | Passed |
 
 **🌡️ Multisensor**
 
 | Test | Result |
 |---|---|
-| DHT11 temperature and humidity | ✅ Passed |
-| LDR light reading (covered about 25, flashlight about 90) | ✅ Passed |
-| State machine: INIT to NORMAL, NORMAL to WARNING and back, NORMAL to FAULT and back | ✅ Passed |
-| Values shown in the RainMaker app | ✅ Passed |
-| OTA update from 1.0.2 to 1.0.3 (job result 1 of 1) | ✅ Passed |
+| DHT11 temperature and humidity | Passed |
+| LDR light reading (covered about 25, flashlight about 90) | Passed |
+| State machine: INIT to NORMAL, NORMAL to WARNING and back, NORMAL to FAULT and back | Passed |
+| Values shown in the RainMaker app | Passed |
+| OTA update from 1.0.2 to 1.0.3 (job result 1 of 1) | Passed |
 
 **☁️ RainMaker and Alexa**
 
 | Test | Result |
 |---|---|
-| Schedule turns the plug on | ✅ Passed |
-| Scene controls the plug | ✅ Passed |
-| Automation: light above 50 turns the plug off | ✅ Passed |
-| Alexa lists Plug and Greenhouse Sensors | ✅ Passed |
-| "Alexa, turn on / off the plug" | ✅ Passed |
-| Alexa temperature question | ✅ Passed |
-| Alexa humidity question | ⚠️ Not supported by Alexa |
+| Schedule turns the plug on | Passed |
+| Scene controls the plug | Passed |
+| Automation: light above 50 turns the plug off | Passed |
+| Alexa lists Plug and Greenhouse Sensors | Passed |
+| "Alexa, turn on / off the plug" | Passed |
+| Alexa temperature question | Passed |
+| Alexa humidity question | Not supported by Alexa |
 
 ---
-## 💡 Engineering Decisions
+## Engineering Decisions
 
 | Decision | Why |
 |---|---|
@@ -712,7 +712,7 @@ I tested both devices to verify their functions, controls and communication with
 > Note: These decisions were made to adapt the project to my hardware and PlatformIO setup.
 
 ---
-## ⚠️ Limitations
+## Limitations
 
 - **Alexa support:** Alexa does not support voice commands for the Multisensor's humidity and light readings. Both are visible in RainMaker.
 - **DHT11 accuracy:** Readings have about ±2 °C accuracy, and the sensor needs at least 1 second between reads.
@@ -725,7 +725,7 @@ I tested both devices to verify their functions, controls and communication with
 > Note: These limitations are based on the hardware, software and testing setup used in the project.
 
 ---
-## 🚀 Future Improvements
+## Future Improvements
 
 - Add an OLED display to the Multisensor
 - Implement a state machine and event group for the Smart Switch
@@ -736,7 +736,7 @@ I tested both devices to verify their functions, controls and communication with
 - Automate unit tests and cppcheck through GitHub Actions
 
 ---
-## 📚 References and Acknowledgments
+## References and Acknowledgments
 
 - *Developing IoT Projects with ESP32, 2nd Edition*, Chapter 9, Packt Publishing: [GitHub](https://github.com/PacktPublishing/Developing-IoT-Projects-with-ESP32-2nd-edition)
 - [ESP RainMaker](https://rainmaker.espressif.com/)
