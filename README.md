@@ -582,7 +582,6 @@ The Multisensor was tested successfully using the ESP RainMaker mobile app. Temp
   <em>Multisensor OTA update completed successfully (v1.0.1).</em>
 </p>
 
-
 ---
 ## Unit Testing
 
